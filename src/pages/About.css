@@ -1,0 +1,103 @@
+.about-hero {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  background-image: url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?q=80&w=1920&auto=format&fit=crop'); /* Architecture / Mood texture */
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  margin-top: -80px; /* pull under nav */
+}
+
+.about-hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+.about-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.about-hero-content h1 {
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  color: var(--color-white);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.about-hero-content p {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+}
+
+.about-section {
+  align-items: center;
+  gap: var(--spacing-xxl) !important;
+  margin-bottom: var(--spacing-xxl);
+}
+
+.about-text h2 {
+  color: var(--color-primary-dark);
+  margin-bottom: var(--spacing-md);
+  font-size: 2.2rem;
+}
+
+.about-text p {
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  box-shadow: var(--shadow-md);
+}
+
+.craft-list {
+  margin-top: var(--spacing-md);
+}
+
+.craft-list li {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.craft-list strong {
+  font-family: var(--font-heading);
+  color: var(--color-text-main);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 992px) {
+  .about-section {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-xl) !important;
+  }
+  
+  .reverse-mobile {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  
+  .about-image img {
+    aspect-ratio: 16/9;
+  }
+}
