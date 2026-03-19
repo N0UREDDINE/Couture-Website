@@ -72,5 +72,15 @@
 }
 
 @media (max-width: 576px) {
-  .masonry-grid { column-count: 1; }
+  .masonry-grid { 
+    column-count: 1;
+    padding: 0 1.25rem; /* same side margins as cards on home page */
+  }
+
+  .masonry-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+  }
 }

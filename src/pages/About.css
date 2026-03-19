@@ -2,14 +2,16 @@
   position: relative;
   height: 60vh;
   min-height: 400px;
-  background-image: url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?q=80&w=1920&auto=format&fit=crop'); /* Architecture / Mood texture */
+  background-image: url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?q=80&w=1920&auto=format&fit=crop');
+  /* Architecture / Mood texture */
   background-size: cover;
   background-position: center;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--color-white);
-  margin-top: -80px; /* pull under nav */
+  margin-top: -80px;
+  /* pull under nav */
 }
 
 .about-hero-overlay {
@@ -32,7 +34,7 @@
   color: var(--color-white);
   text-transform: uppercase;
   letter-spacing: 2px;
-  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 .about-hero-content p {
@@ -91,13 +93,35 @@
     grid-template-columns: 1fr;
     gap: var(--spacing-xl) !important;
   }
-  
+
   .reverse-mobile {
     display: flex;
     flex-direction: column-reverse;
   }
-  
+
   .about-image img {
     aspect-ratio: 16/9;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+  }
+}
+
+@media (max-width: 576px) {
+  .about-section {
+    padding: 0 0.25rem;
+    margin-bottom: var(--spacing-xl);
+  }
+
+  .about-text h2 {
+    font-size: 1.6rem;
+  }
+
+  .about-hero-content h1 {
+    font-size: 2.2rem;
+  }
+
+  .about-hero-content p {
+    font-size: 1rem;
+    padding: 0 var(--spacing-md);
   }
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../data/products';
-import { MessageCircle, ArrowLeft } from 'lucide-react';
+import { MessageCircle, ArrowLeft, Check } from 'lucide-react';
 import './Product.css';
 
 const Product = () => {
@@ -20,87 +20,104 @@ const Product = () => {
 
   if (!product) {
     return (
-      <div className="section container text-center pt-xxl">
+      <div className="section container text-center">
         <h2>Product Not Found</h2>
-        <Link to="/collections" className="btn btn-primary mt-lg">Return to Collections</Link>
+        <Link to="/collections" className="btn btn-primary" style={{ marginTop: 'var(--spacing-lg)' }}>Return to Collections</Link>
       </div>
     );
   }
 
   const handleWhatsAppOrder = () => {
-    const phoneNumber = "212600000000";
-    const message = `Hello Maison Caftan, I would like to order the "${product.name}" (${product.id}).`;
+    const phoneNumber = "212618011767";
+    const action = product.status === 'rental' ? 'rent' : 'purchase';
+    const message = `Hello Caftan Zineb! I would like to ${action} the "${product.name}". Could you please provide more details?`;
     window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
   };
 
   return (
-    <div className="product-page section container">
-      
-      <div className="breadcrumb">
-        <Link to="/collections"><ArrowLeft size={16} /> Back to Collections</Link>
-      </div>
+    <div className="product-page">
+      <div className="container">
 
-      <div className="product-layout grid grid-cols-2">
-        
-        {/* Gallery */}
-        <div className="product-gallery">
-          <div className="main-image">
-            <img src={mainImage} alt={product.name} />
-          </div>
-          {product.images.length > 1 && (
-            <div className="thumbnail-list">
-              {product.images.map((img, idx) => (
-                <div 
-                  key={idx} 
-                  className={`thumbnail ${mainImage === img ? 'active' : ''}`}
-                  onClick={() => setMainImage(img)}
-                >
-                  <img src={img} alt={`${product.name} ${idx + 1}`} />
-                </div>
-              ))}
-            </div>
-          )}
+        {/* Breadcrumb */}
+        <div className="breadcrumb">
+          <Link to="/collections"><ArrowLeft size={15} /> Back to Collections</Link>
+          <span className="breadcrumb-sep">/</span>
+          <span>{product.name}</span>
         </div>
 
-        {/* Details */}
-        <div className="product-details">
-          <div style={{ marginBottom: 'var(--spacing-md)' }}>
-            <span className={`product-badge ${product.status === 'rental' ? 'rent' : 'sale'}`}>
-              {product.status === 'rental' ? 'For Rent' : 'For Sale'}
-            </span>
-          </div>
-          <span style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-primary-dark)', display: 'block', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '1px' }}>{product.category.replace('-', ' ')}</span>
-          <h1 className="product-title">{product.name}</h1>
-          <p className="product-price">{product.price}</p>
-          
-          <div className="product-description">
-            <p>{product.description}</p>
-          </div>
-          
-          <div className="product-meta">
-            <div className="meta-item">
-              <span className="meta-label">Fabric:</span>
-              <span className="meta-value">{product.fabric}</span>
+        {/* Main Layout */}
+        <div className="product-layout">
+
+          {/* Left: Image Gallery */}
+          <div className="product-gallery">
+            <div className="main-image">
+              <span className={`product-badge ${product.status === 'rental' ? 'rent' : 'sale'} product-badge-overlay`}>
+                {product.status === 'rental' ? 'For Rent' : 'For Sale'}
+              </span>
+              <img src={mainImage} alt={product.name} />
             </div>
-            <div className="meta-item">
-              <span className="meta-label">Available Sizes:</span>
-              <div className="size-options">
-                {product.sizes.map(size => (
-                  <span key={size} className="size-badge">{size}</span>
+            {product.images.length > 1 && (
+              <div className="thumbnail-list">
+                {product.images.map((img, idx) => (
+                  <div
+                    key={idx}
+                    className={`thumbnail ${mainImage === img ? 'active' : ''}`}
+                    onClick={() => setMainImage(img)}
+                  >
+                    <img src={img} alt={`${product.name} ${idx + 1}`} />
+                  </div>
                 ))}
               </div>
-            </div>
+            )}
           </div>
 
-          <div className="product-actions">
-            <button className="btn btn-whatsapp full-width-btn" onClick={handleWhatsAppOrder}>
-              <MessageCircle size={20} style={{ marginRight: '8px' }}/>
-              Order on WhatsApp
-            </button>
-            <p className="shipping-note">Free worldwide shipping for orders over $500. Custom tailoring available.</p>
+          {/* Right: Product Info */}
+          <div className="product-details">
+
+            {/* Category & Title */}
+            <p className="product-category-label">{product.category.replace('-', ' ')}</p>
+            <h1 className="product-title">{product.name}</h1>
+            <p className="product-price">{product.price}</p>
+
+            <div className="product-divider" />
+
+            {/* Description */}
+            <p className="product-description">{product.description}</p>
+
+            {/* Meta info cards */}
+            <div className="product-meta-grid">
+              <div className="meta-card">
+                <span className="meta-label">Fabric</span>
+                <span className="meta-value">{product.fabric}</span>
+              </div>
+              <div className="meta-card">
+                <span className="meta-label">Available Sizes</span>
+                <div className="size-options">
+                  {product.sizes.map(size => (
+                    <span key={size} className="size-badge">{size}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Assurances */}
+            <ul className="product-assurances">
+              <li><Check size={14} /> Handcrafted by Moroccan artisans</li>
+              <li><Check size={14} /> Custom sizing available on request</li>
+              <li><Check size={14} /> {product.status === 'rental' ? 'Cleaned & prepared for rental' : 'Worldwide shipping available'}</li>
+            </ul>
+
+            {/* CTA Button */}
+            <div className="product-actions">
+              <button className="btn btn-whatsapp full-width-btn" onClick={handleWhatsAppOrder}>
+                <MessageCircle size={20} />
+                {product.status === 'rental' ? 'Enquire About Renting' : 'Order via WhatsApp'}
+              </button>
+              <p className="shipping-note">We respond within 24 hours · Secure & personal service</p>
+            </div>
+
           </div>
         </div>
-
       </div>
     </div>
   );

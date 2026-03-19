@@ -1,6 +1,7 @@
 .page-header {
   background-color: var(--color-bg-alt);
-  padding: calc(var(--spacing-xxl) + 60px) 0 var(--spacing-xl); /* extra top padding for navbar */
+  padding: calc(var(--spacing-xxl) + 60px) 0 var(--spacing-xl);
+  /* extra top padding for navbar */
   margin-bottom: var(--spacing-xxl);
 }
 
